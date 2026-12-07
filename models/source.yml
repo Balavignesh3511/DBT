@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw
+
+    database: BALA
+    schema: DB_SCHEMA
+
+    tables:
+      - name: CUSTOMERS_RAW
+
+      - name: CUSTOMERS_INCREMENTAL_RAW
