@@ -1,6 +1,6 @@
 version: 2
 
-models:
+models: 
   - name: dim_customers
 
     columns:
