@@ -26,6 +26,17 @@ SELECT
     CREDITCARD_NUMBER,
     CREDITCARD_TYPE,
     CREDITCARD_EXPIRY_DATE,
-    CREDITCARD_CVV
+    CREDITCARD_CVV,
+    LOAD_TIMESTAMP
 
 FROM {{ ref('stg_customer_enriched') }}
+{% if is_incremental() %}
+
+WHERE LOAD_TIMESTAMP >
+(
+    SELECT MAX(LOAD_TIMESTAMP)
+    FROM {{ this }}
+)
+
+{% endif %}
+
