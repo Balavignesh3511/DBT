@@ -1,7 +1,23 @@
+{{
+    config(
+        materialized='incremental',
+        unique_key='cust_id',
+        incremental_strategy='merge'
+    )
+}}
 WITH source_data AS (
 
     SELECT *
     FROM {{ source('raw', 'CUSTOMERS_RAW') }}
+    {% if is_incremental() %}
+
+WHERE LOAD_TIMESTAMP >
+(
+    SELECT MAX(LOAD_TIMESTAMP)
+    FROM {{ this }}
+)
+
+{% endif %}
 
 ),
 
